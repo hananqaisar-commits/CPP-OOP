@@ -161,7 +161,120 @@ public:
         cout << "Node not found\n";
         return nullptr;
     }
+    void deleteNode(int vlaue)
+    {
+        if (root == nullptr)
+        {
+            cout << "No tree exist\n";
+            return;
+        }
 
+        treeNode<object> *current = root;
+        treeNode<object> *previous = nullptr;
+        if (searchNode(vlaue) != nullptr)
+        { // it mean if our to be deleted node is present tben delete that
+          // case 1:(if it has no child)
+            while (current != nullptr)
+            {
+
+                if (vlaue < current->data)
+                {
+                    previous = current;
+                    current = current->left;
+                }
+                else if (vlaue > current->data)
+                {
+                    previous = current;
+                    current = current->right;
+                }
+                else
+                { // our current node is at target node now check it has no child then delte it in case 1
+                    if (current->left == nullptr && current->right == nullptr)
+                    {
+                        treeNode<object> *victim = nullptr;
+                        if (previous->left == current) // if it is left node
+                        {
+                            victim = previous->left;
+                            previous->left = nullptr;
+                        }
+                        else
+                        {
+                            victim = previous->right;
+                            previous->right = nullptr;
+                        }
+                        delete victim;
+                        return;
+                    }
+                    // case 2: if it has only one child then delete that child
+                    else if (current->left == nullptr && current->right != nullptr)
+                    {
+                        treeNode<object> *victim = current;
+                        if (previous->left == current)
+                        {
+                            previous->left = current->right;
+                            delete victim;
+                            return;
+                        }
+                        if (previous->right == current)
+                        {
+                            treeNode<object> *victim = current;
+                            previous->right = current->right;
+                            delete victim;
+                            return;
+                        }
+                    }
+                    else if (current->left != nullptr && current->right == nullptr)
+                    {
+                        if (previous->left == current)
+                        {
+                            treeNode<object> *victim = current;
+                            previous->left = current->left;
+                            delete victim;
+                            return;
+                        }
+                        treeNode<object> *victim = current;
+                        if (previous->right == current)
+                        {
+                            previous->left = current->left;
+                            delete victim;
+                            return;
+                        }
+                    }
+                    // case 3: Node has both childs
+                    else if (current->left != nullptr && current->right != nullptr)
+                    {
+                        treeNode<object> *successor = current->right;
+                        treeNode<object> *previousSuccessor = nullptr;
+                        while (successor->left != nullptr)
+                        {
+                            previousSuccessor = successor;
+                            successor = successor->left;
+                        }
+                        // Copy successor data
+                        current->data = successor->data;
+                        // Reconnect successor right child
+                        if (previousSuccessor->left == successor)
+                        {
+                            // as we know successor has no left child bcz it is itself most left node ,
+                            // so we will check the right node if it exists then reconnect that node
+                            previousSuccessor->left = successor->right;
+                        }
+                        else
+                        {
+                            previousSuccessor->right = successor->right;
+                        }
+                        delete successor;
+                        return;
+                    }
+                }
+            }
+        }
+        else
+        {
+            cout << "Node not existed\n";
+            return;
+        }
+    }
     int countNodes(treeNode<object> *current, int &count)
     {
         if (current == nullptr)
@@ -219,6 +332,20 @@ public:
         }
         return maxNodeCount;
     }
+    int minNode()
+    {
+        treeNode<object> *current = root;
+        int min = 100000000;
+        while (current != nullptr)
+        {
+            if (current->data < min)
+            {
+                min = current->data;
+                current = current->left;
+            }
+        }
+        return min;
+    }
 };
 int main()
 {
@@ -250,6 +377,9 @@ int main()
         cout << "4. Inorder Right Priority (RNL)\n";
         cout << "5. Preorder Right Priority (NRL)\n";
         cout << "6. Postorder Right Priority (RLN)\n";
+
+        cout << "\n--- Right Priority Traversals ---\n";
+        cout << "11. Delete Node\n";
 
         cout << "\n--- Other Operations ---\n";
         cout << "7. Search Node\n";
@@ -324,6 +454,14 @@ int main()
                 cout << "Maximum Node: " << maxNode->data << endl;
             else
                 cout << "Tree is Empty!\n";
+            break;
+        }
+        case 11:
+        {
+            cout << "Enter node to delete:\n";
+            int deleteNode;
+            cin >> deleteNode;
+            t->deleteNode(deleteNode);
             break;
         }
         case 0:
