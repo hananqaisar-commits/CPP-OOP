@@ -7,12 +7,19 @@
 
 #include <iostream>
 #include <string>
-#include <windows.h> //for Sleep use in my programme
+#include <thread>
+#include <chrono>
 #include <stdlib.h>
 #include <time.h>
 #include <ctime>
 
 using namespace std;
+
+void sleepMilliseconds(int milliseconds)
+{
+    this_thread::sleep_for(chrono::milliseconds(milliseconds));
+}
+
 class BankAccount
 {
     int pin;
@@ -49,7 +56,7 @@ void existingAccount(string name1, string name2, string name3)
     cout << "Account owner is: " << name2 << endl;
     cout << "Account owner is: " << name3 << endl;
 }
-void BankAccount ::loader_dot()
+void BankAccount::loader_dot()
 {
     int count = 0;
     srand(time(0));
@@ -61,7 +68,7 @@ void BankAccount ::loader_dot()
         for (int j = 0; j < 6; j++)
         {
             cout << ".";
-            Sleep(250);
+            sleepMilliseconds(250);
         }
         cout << "\b\b\b\b\b\b";
         cout << "      ";       // it overwrite the 6 backspaces.It help me erace previous 6 dots.
@@ -69,7 +76,7 @@ void BankAccount ::loader_dot()
     }
     cout << "\n";
 }
-void BankAccount ::loader_dot_percentage()
+void BankAccount::loader_dot_percentage()
 {
     char load[4] = {'|', '/', '-', '\\'};
     int count = 0;
@@ -82,7 +89,7 @@ void BankAccount ::loader_dot_percentage()
         for (int j = 0; j < 4; j++)
         {
             cout << load[j];
-            Sleep(350); // it mean 0.35 second
+            sleepMilliseconds(350); // it mean 0.35 second
             cout << "\b";
             cout << " ";  // it overwrite the 6 backspaces.It help me erace previous 6 dots.
             cout << "\b"; // now it move back to 6 spaces again for next animation
@@ -91,7 +98,7 @@ void BankAccount ::loader_dot_percentage()
     cout << "\n";
 }
 
-void BankAccount ::deposit(int deposit)
+void BankAccount::deposit(int deposit)
 {
 
     loader_dot();
@@ -108,7 +115,7 @@ void BankAccount ::deposit(int deposit)
         cout << "Invalid" << endl;
 }
 
-void BankAccount ::withdraw(int withdraw)
+void BankAccount::withdraw(int withdraw)
 {
     loader_dot();
     if (withdraw > balance)
@@ -125,7 +132,7 @@ void BankAccount ::withdraw(int withdraw)
     else
         cout << "Invalid" << endl;
 }
-void BankAccount ::check()
+void BankAccount::check()
 {
 
     char ch;
@@ -143,7 +150,7 @@ void BankAccount ::check()
     else
         cout << "Enter valid choice:" << endl;
 }
-void BankAccount ::display()
+void BankAccount::display()
 {
     loader_dot();
     cout << "Account Owner: " << name << endl;
@@ -151,7 +158,7 @@ void BankAccount ::display()
     cout << "Remaining Balance: " << balance << endl;
     cout << "Deducted Transaction fees + Tax: " << deduct_balance << endl;
 }
-bool BankAccount ::checkPin()
+bool BankAccount::checkPin()
 {
     int enteredpin;
 
@@ -176,7 +183,7 @@ bool BankAccount ::checkPin()
     cout << "Sorry permission denied\n";
     return false;
 }
-void BankAccount ::choice(int n)
+void BankAccount::choice(int n)
 {
     int depositAmount;
     int withdrawAmount;
@@ -187,7 +194,7 @@ void BankAccount ::choice(int n)
         cout << "Card is coming out ..." << endl;
         loader_dot_percentage();
         cout << "Take your card\n";
-        Sleep(1000);
+        sleepMilliseconds(1000);
         cout << "logout sucessfull" << endl;
         cout << "Thanks for using me" << endl;
         break;
@@ -227,7 +234,7 @@ void BankAccount ::choice(int n)
         cout << "Enter valid choice" << endl;
     }
 }
-int BankAccount ::insertCard()
+int BankAccount::insertCard()
 {
     int insert;
     cout << "<<========Welcome to ATM========>>\nInsert your card" << endl;
@@ -250,7 +257,7 @@ int BankAccount ::insertCard()
         return 0;
     }
 }
-void BankAccount ::transferFunds()
+void BankAccount::transferFunds()
 {
 
     int amount;
@@ -316,7 +323,7 @@ void BankAccount ::transferFunds()
     }
 }
 
-void BankAccount ::changePin()
+void BankAccount::changePin()
 {
     char ch;
     int checkPin, new_pin;
