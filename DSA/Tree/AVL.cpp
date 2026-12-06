@@ -33,15 +33,11 @@ public:
         if (root == nullptr)
             return new avlNode(value);
         else if (value < root->val)
-        {
             root->left = insertNode(root->left, value);
-            newStack->insertIntoStack(root->left);
-        }
+
         else if (value > root->val)
-        {
             root->right = insertNode(root->right, value);
-            newStack->insertIntoStack(root->right)
-        }
+
         return root;
     }
     avlNode<object> *maxNode(avlNode<object> *root)
@@ -229,13 +225,14 @@ public:
         }
         return node;
     }
+    void insertAVLRecursive(object value)
+    {
+        insertAVLRecursive(root, value);
+    }
     int calculateBalance(avlNode<object> *node)
     {
         if (node == nullptr)
-        {
             return 0;
-        }
-
         return getHeight(node->left) - getHeight(node->right);
     }
 };
@@ -243,15 +240,14 @@ int main()
 {
     AVL<int> *tree = new AVL<int>();
 
-    tree->insertNode(tree->root, 20);
-    tree->insertNode(tree->root, 30);
+    tree->insertAVLRecursive(40);
+    tree->insertAVLRecursive(10);
+    tree->insertAVLRecursive(30);
+    tree->insertAVLRecursive(70);
+    tree->insertAVLRecursive(90);
+    tree->insertAVLRecursive(20);
 
     tree->displayInorder();
-    cout << "\nMax Node value: " << (tree->maxNode(tree->root))->val << " \n";
-    cout << "Min Node value: " << (tree->minNode(tree->root))->val << " \n";
-    int node = 0;
-
-    cout << "Node count: " << tree->countNodes(tree->root, node) << " \n";
 
     return 0;
 }
