@@ -37,6 +37,27 @@ public:
         int n = graph.size();
         graph.push_back(vector<int>(n + 1, 0));
     }
+    bool isAdjacent(int u, int v)
+    {
+        int n = graph.size();
+        if (u < 0 || v < 0 || u >= n || v >= n)
+            return false;
+
+        if (graph[u][v] == 0)
+            return false;
+        return true;
+    }
+    void display()
+    {
+        for (int i = 0; i < graph.size(); i++)
+        {
+            for (int j = 0; j < graph[i].size(); j++)
+            {
+                cout << graph[i][j] << " ";
+            }
+            cout << endl;
+        }
+    }
 };
 int main()
 {
