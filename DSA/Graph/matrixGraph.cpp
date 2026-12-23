@@ -126,8 +126,38 @@ public:
         }
         graph.erase(graph.begin() + v);
     }
-    void bfs()
+    void bfs(int a)
     {
+        vector<bool> visited(graph.size(), false);
+        queue q(10);
+        q.enqeue(a);
+        visited[a] = true;
+        while (!q.isEmpty())
+        {
+            int x = q.deqeue();
+            cout << x << "->";
+            for (int i = 0; i < graph.size(); i++)
+            {
+                if (graph[x][i] == 1 && !visited[i])
+                {
+                    q.enqeue(graph[x][i]);
+                    visited[i] = true;
+                }
+            }
+        }
+    }
+
+    void dfs(int n, vector<bool> &visited)
+    {
+        visited[n] = true;
+        cout << n << "->";
+        for (int i = 0; i < graph.size(); i++)
+        {
+            if (graph[n][i] == 1 && !visited[i])
+            {
+                dfs(i, visited);
+            }
+        }
     }
 };
 int main()
