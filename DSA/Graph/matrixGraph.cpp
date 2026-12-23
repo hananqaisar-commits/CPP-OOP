@@ -58,6 +58,17 @@ public:
             cout << endl;
         }
     }
+    bool deleteVertice(int v)
+    {
+        int graphSize = graph.size();
+        if (v < 0 || v >= graphSize)
+            return false;
+        for (auto &row : graph)
+        {
+            row.erase(row.begin() + v); // take every row and delte that vertice column
+        }
+        graph.erase(graph.begin() + v);
+    }
 };
 int main()
 {
