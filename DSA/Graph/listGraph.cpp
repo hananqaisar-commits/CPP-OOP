@@ -12,13 +12,11 @@ struct node
         this->next = nullptr;
     }
 };
-
 class queue
 {
 public:
     node *front;
     node *rear;
-    int capacity;
 
     queue()
     {
@@ -81,6 +79,22 @@ public:
         head.push_back(nullptr);
         vertexCount++;
     }
+    bool searchEdge(int a, int b)
+    {
+        if (head[a] == nullptr)
+            return false;
+
+        node *current = head[a]->next;
+        while (current != nullptr)
+        {
+            if (current->data == b)
+            {
+                return true;
+            }
+            current = current->next;
+        }
+        return false;
+    }
     void insertEdge(int a, int b)
     {
         node *newNodeList = new node(b);
@@ -89,6 +103,11 @@ public:
             node *newNode = new node(a);
             head[a] = newNode;
         }
+        if (condition)
+        {
+            /* code */
+        }
+
         newNodeList->next = head[a]->next; // it will insert it into from head, so it is constant time operation
         head[a]->next = newNodeList;
     }
@@ -108,7 +127,6 @@ public:
             cout << "NULL" << endl;
         }
     }
-
     void bfs(int start)
     {
         vector<bool> visited(head.size(), false);
@@ -134,7 +152,6 @@ public:
             }
         }
     }
-
     void dfs(int x, vector<bool> &visited)
     {
         visited[x] = true;
