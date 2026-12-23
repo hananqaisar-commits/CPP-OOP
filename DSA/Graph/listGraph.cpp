@@ -17,12 +17,12 @@ class queue
 public:
     node *front;
     node *rear;
-
     queue()
     {
         front = nullptr;
         rear = nullptr;
     }
+
     bool isEmpty()
     {
         return front == nullptr;
@@ -42,7 +42,7 @@ public:
     {
         if (front == nullptr)
             return -1;
-        else if (front == rear)
+        else if (front == rear) // if it is last node in the list then front and rear must nullptr krna hai
         {
             node *victim = front;
             front = rear = nullptr;
@@ -79,6 +79,28 @@ public:
         head.push_back(nullptr);
         vertexCount++;
     }
+    int removeEdge(int a, int b)
+    {
+        if (head[a] == nullptr)
+            return -1;
+        node *current = nullptr;
+        current = head[a]->next;
+        node *previous = nullptr;
+        while (current != nullptr)
+        {
+            if (current->data == b)
+            {
+                node *victim = current;
+                previous->next = current->next;
+                int x = victim->data;
+                delete victim;
+                return x;
+            }
+            previous = current;
+            current = current->next;
+        }
+        return -1;
+    }
     bool searchEdge(int a, int b)
     {
         if (head[a] == nullptr)
@@ -103,11 +125,6 @@ public:
             node *newNode = new node(a);
             head[a] = newNode;
         }
-        if (condition)
-        {
-            /* code */
-        }
-
         newNodeList->next = head[a]->next; // it will insert it into from head, so it is constant time operation
         head[a]->next = newNodeList;
     }
