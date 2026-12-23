@@ -20,10 +20,14 @@ public:
     node *rear;
     int capacity;
 
-    queue(int capacity)
+    queue()
     {
         front = nullptr;
         rear = nullptr;
+    }
+    bool isEmpty()
+    {
+        return front == nullptr;
     }
     void enqeue(int x)
     {
@@ -102,6 +106,52 @@ public:
                 current = current->next;
             }
             cout << "NULL" << endl;
+        }
+    }
+
+    void bfs(int start)
+    {
+        vector<bool> visited(head.size(), false);
+        queue q;
+        visited[start] = true;
+        q.enqeue(start);
+        while (!q.isEmpty())
+        {
+            int x = q.deqeue();
+            cout << x << endl;
+
+            node *current = nullptr;
+            if (head[x] != nullptr)
+                current = head[x]->next;
+            while (current != nullptr)
+            {
+                if (!visited[current->data])
+                {
+                    q.enqeue(current->data);
+                    visited[current->data] = true;
+                }
+                current = current->next;
+            }
+        }
+    }
+
+    void dfs(int x, vector<bool> &visited)
+    {
+        visited[x] = true;
+        cout << x << " ";
+
+        node *current = nullptr;
+        if (head[x] != nullptr)
+        {
+            current = head[x]->next;
+        }
+        while (current != nullptr)
+        {
+            if (!visited[current->data])
+            {
+                dfs(current->data, visited);
+            }
+            current = current->next;
         }
     }
 };
