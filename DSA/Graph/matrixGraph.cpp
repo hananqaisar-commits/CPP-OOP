@@ -1,15 +1,73 @@
 #include <iostream>
 #include <vector>
 using namespace std;
+
+class queue
+{
+public:
+    int front;
+    int rear;
+    int *data;
+    int capacity;
+    int size;
+    queue(int capacity)
+    {
+        this->capacity = capacity;
+        front = -1;
+        rear = -1;
+        data = new int[capacity];
+        size = 0;
+    }
+
+    int nextRear()
+    {
+        return (rear + 1) % capacity;
+    }
+    int nextFront()
+    {
+        return (front - 1 + capacity) % capacity;
+    }
+    int enqeue(int value)
+    {
+        if (isFull())
+            return -1;
+        if (isEmpty())
+            front = 0;
+
+        rear = nextRear();
+        data[rear] = value;
+        size++;
+
+        return value;
+    }
+    bool isFull()
+    {
+        return !isEmpty() && nextRear() == front;
+    }
+    bool isEmpty()
+    {
+        return front == -1;
+    }
+
+    int deqeue()
+    {
+        if (isEmpty())
+            return -1;
+        int x = data[front];
+        if (front == rear) // if it is last elemnt
+            front = rear = -1;
+        else
+            front = nextFront();
+        return x;
+    }
+};
 class graphMatrix
 {
-
 public:
     vector<vector<int>> graph;
     graphMatrix(int vertices) : graph(vertices, vector<int>(vertices, 0))
     {
     }
-
     void insertEdge(int vertice, int edgeConnected)
     {
         int n = graph.size();
@@ -42,7 +100,6 @@ public:
         int n = graph.size();
         if (u < 0 || v < 0 || u >= n || v >= n)
             return false;
-
         if (graph[u][v] == 0)
             return false;
         return true;
@@ -68,6 +125,9 @@ public:
             row.erase(row.begin() + v); // take every row and delte that vertice column
         }
         graph.erase(graph.begin() + v);
+    }
+    void bfs()
+    {
     }
 };
 int main()
