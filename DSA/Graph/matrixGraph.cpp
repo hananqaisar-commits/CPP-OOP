@@ -73,5 +73,31 @@ public:
 int main()
 {
 
+    graphMatrix *graph = new graphMatrix(5);
+
+    graph->insertVertice(1);
+    graph->insertVertice(2);
+    graph->insertVertice(3);
+
+    graph->insertVertice(4);
+    graph->insertVertice(5);
+
+    graph->insertEdge(1, 6);
+    graph->insertEdge(1, 3);
+    graph->insertEdge(1, 1);
+    graph->insertEdge(4, 6);
+    graph->insertEdge(6, 6);
+    graph->insertEdge(3, 8);
+    graph->insertEdge(4, 9);
+    graph->insertEdge(5, 4);
+    graph->insertEdge(6, 6);
+
+    graph->display();
+
+    cout << endl;
+    if (graph->isAdjacent(6, 6))
+        cout << "6,6 is Adjacent\n";
+    else
+        cout << "6,6 is not adjacent\n";
     return 0;
 }
