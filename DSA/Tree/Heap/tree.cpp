@@ -27,7 +27,7 @@ public:
         node newNode(value, 1);
         array.push_back(newNode); // push it then balance it
         int i = array.size() - 1; // test start from last index
-        while (i > 0)
+        while (i >= 0)
         {
             int parent = (i - 1) / 2; // this is parent of ith index so in condition comapre parent with ith array index
             if (array[parent].val >= array[i].val)
@@ -63,21 +63,21 @@ public:
     {
         return (2 * i) + 2;
     }
-    void heapifyUp(vector<node> &array, int i)
+    void maxHeapifyUp(vector<node> &array, int i)
     {
         while (i >= 0)
         {
             int parent = (i - 1) / 2;
-            if (array[parent].val >= array[i].val)
-            {
-                break;
-            }
-            else
+            if (array[parent].val > array[i].val)
             {
                 swap(array[i], array[parent]);
+                maxHeapifyUp(parent);
             }
-            i = parent;
         }
+    }
+    void heapifyDown(int i)
+    {
+        heapifyDown(array, i);
     }
     void heapifyDown(vector<node> &array, int i)
     {
@@ -85,29 +85,11 @@ public:
             return;
         array[i].val = array[array.size() - 1].val; // assign ith(to be deleted index) value to the firstindex
         array.pop_back();                           // now remove the last index
-        while (i >= 0)
-        {
-            int parent = (i - 1) / 2;
-            int leftChild = (2 * i) + 1;
-            int rightChild = (2 * i) + 2;
-
-            int largest = i; // i have to identify the largest children of parent and then swap largest with ith one if largest children is equal to largest then return the code otherwise update the i with largest
-            // 8,6,5,3,1,0
-            if (leftChild <= array.size() && array[leftChild].val >= array[largest].val)
-            {
-                largest = leftChild;
-            }
-            else if (rightChild <= array.size() - 1 && array[rightChild].val >= array[largest].val)
-            {
-                largest = rightChild;
-            }
-            if (i == largest)
-            {
-                break;
-            }
-            swap(array[i], array[largest]);
-            i = largest;
-        }
+        maxHeapRecursive(i);
+    }
+    void maxHeapifyUp(int i)
+    {
+        maxHeapifyUp(array, i);
     }
     void deleteNodeByValue(int value)
     {
@@ -126,6 +108,62 @@ public:
     {
         heapifyDown(array, index);
     }
+
+    void maxHeapRecursive(int i)
+    {
+        int size = array.size();
+        if (size == 0)
+            return;
+        int largest = i;
+
+        int left = (2 * i) + 1;
+        int right = (2 * i) + 2;
+
+        if (left < size && array[left].val > array[largest].val)
+        {
+            largest = left;
+        }
+        if (right < size && array[right].val > array[largest].val)
+        {
+            largest = right;
+        }
+        if (largest != i)
+        {
+            swap(array[largest], array[i]);
+            maxHeapRecursive(largest);
+        }
+    }
+    void minHeapRecursive(int i)
+    {
+        int size = array.size();
+        if (size == 0)
+            return;
+        int smallest = i;
+
+        int left = (2 * i) + 1;
+        int right = (2 * i) + 2;
+
+        if (left < size && array[left].val < array[smallest].val)
+        {
+            smallest = left;
+        }
+        if (right < size && array[right].val < array[smallest].val)
+        {
+            smallest = right;
+        }
+        if (smallest != i)
+        {
+            swap(array[smallest], array[i]);
+            minHeapRecursive(smallest);
+        }
+    }
+    void minHeap()
+    {
+        for (int i = ((array.size()) / 2) - 1; i >= 0; i--)
+        {
+            minHeapRecursive(i);
+        }
+    }
 };
 int main()
 {
@@ -136,14 +174,18 @@ int main()
     h->insert(30);
     h->insert(70);
     h->insert(5);
-
     h->display();
 
     cout << endl;
-    h->deleteNodeByIndex(0);
+    h->maxHeapRecursive(0);
     h->display();
+
     cout << endl;
-    h->deleteNodeByValue(10);
+    h->minHeap();
+    h->display();
+
+    h->minHeap();
+    cout << endl;
     h->display();
 
     delete h;
